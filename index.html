@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Mahasiswa</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-tambah {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-edit {
+            background-color: #f39c12;
+            color: white;
+        }
+
+        .btn-hapus {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #888;
+        }
+
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Data Mahasiswa</h1>
+        <p>Daftar mahasiswa aktif dalam sistem akademik.</p>
+
+        <div class="toolbar">
+            <input type="text" id="searchInput"
+                   placeholder="Cari nama atau NIM..."
+                   onkeyup="cariMahasiswa()">
+
+            <button class="btn-tambah" onclick="alert('Fitur tambah data belum tersedia!')">
+                + Tambah Mahasiswa
+            </button>
+        </div>
+
+        <table id="tabelMahasiswa">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>NIM</th>
+                    <th>Nama Mahasiswa</th>
+                    <th>Program Studi</th>
+                    <th>Semester</th>
+                    <th>Email</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>2401001</td>
+                    <td>Andi Pratama</td>
+                    <td>Sistem Informasi</td>
+                    <td>3</td>
+                    <td>andi@student.ac.id</td>
+                    <td>
+                        <button class="btn-edit" onclick="alert('Edit data Andi')">Edit</button>
+                        <button class="btn-hapus" onclick="hapusData(this)">Hapus</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>2401002</td>
+                    <td>Siti Rahmawati</td>
+                    <td>Akuntansi</td>
+                    <td>5</td>
+                    <td>siti@student.ac.id</td>
+                    <td>
+                        <button class="btn-edit" onclick="alert('Edit data Siti')">Edit</button>
+                        <button class="btn-hapus" onclick="hapusData(this)">Hapus</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>2401003</td>
+                    <td>Budi Santoso</td>
+                    <td>Manajemen</td>
+                    <td>3</td>
+                    <td>budi@student.ac.id</td>
+                    <td>
+                        <button class="btn-edit" onclick="alert('Edit data Budi')">Edit</button>
+                        <button class="btn-hapus" onclick="hapusData(this)">Hapus</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>4</td>
+                    <td>2401004</td>
+                    <td>Maria Clara</td>
+                    <td>Sistem Informasi</td>
+                    <td>7</td>
+                    <td>maria@student.ac.id</td>
+                    <td>
+                        <button class="btn-edit" onclick="alert('Edit data Maria')">Edit</button>
+                        <button class="btn-hapus" onclick="hapusData(this)">Hapus</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>5</td>
+                    <td>2401005</td>
+                    <td>Dimas Saputra</td>
+                    <td>Informatika</td>
+                    <td>5</td>
+                    <td>dimas@student.ac.id</td>
+                    <td>
+                        <button class="btn-edit" onclick="alert('Edit data Dimas')">Edit</button>
+                        <button class="btn-hapus" onclick="hapusData(this)">Hapus</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer">
+            &copy; 2026 Sistem Informasi Data Mahasiswa
+        </div>
+    </div>
+
+    <script>
+        function cariMahasiswa() {
+            let input = document.getElementById("searchInput").value.toLowerCase();
+            let tabel = document.getElementById("tabelMahasiswa");
+            let baris = tabel.getElementsByTagName("tr");
+
+            for (let i = 1; i < baris.length; i++) {
+                let teks = baris[i].innerText.toLowerCase();
+
+                if (teks.includes(input)) {
+                    baris[i].style.display = "";
+                } else {
+                    baris[i].style.display = "none";
+                }
+            }
+        }
+
+        function hapusData(button) {
+            if (confirm("Apakah Anda yakin ingin menghapus data mahasiswa ini?")) {
+                button.closest("tr").remove();
+            }
+        }
+    </script>
+
+</body>
+</html>
